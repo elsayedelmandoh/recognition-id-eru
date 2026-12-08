@@ -1,5 +1,7 @@
 # Recognition ID ERU
 
+**Live demo:** https://elsayedelmandoh-national-id-card-recognition.hf.space
+
 Developed a Streamlit app allows users to upload an image, processes it using Optical Character Recognition (OCR) with Tesseract to extract details like the name, university, faculty, and ID from the image and displays them in a table format
 
 ## Table of Contents
