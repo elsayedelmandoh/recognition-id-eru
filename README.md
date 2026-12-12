@@ -34,11 +34,11 @@ The three cards the app was run on:
 
 What the app extracted from each of them:
 
-| Sample | Name | University | Faculty | Code |
-| --- | --- | --- | --- | --- |
-| sample_01.png | Sample Student Test Middle Example Surname | Sample University of Technology | Faculty Of Artificial Intelligence | 000001 |
-| sample_02.png | Fake Person Generated Data Sample | Test Valley University | Faculty Of Artificial Intelligence | 999002 |
-| sample_03.png | Placeholder Name Dummy Record | Example Institute of Technology | Faculty Of Artificial Intelligence | 123003 |
+| Sample | What the app returned |
+| --- | --- |
+| sample_01.png | **Name** Sample Student Test Middle Example Surname<br>**University** Sample University of Technology<br>**Faculty** Faculty Of Artificial Intelligence<br>**Code** 000001 |
+| sample_02.png | **Name** Fake Person Generated Data Sample<br>**University** Test Valley University<br>**Faculty** Faculty Of Artificial Intelligence<br>**Code** 999002 |
+| sample_03.png | **Name** Placeholder Name Dummy Record<br>**University** Example Institute of Technology<br>**Faculty** Faculty Of Artificial Intelligence<br>**Code** 123003 |
 
 The third card is rotated 2.2 degrees and blurred on purpose, and it still parses.
 
