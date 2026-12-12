@@ -4,14 +4,23 @@ import pytesseract
 import os
 import pandas as pd
 
-print(os.getcwd())
-os.environ["TESSDATA_PREFIX"] = "C:/Program Files/Tesseract-OCR/tessdata"
+# Tesseract data directory: taken from TESSDATA_PREFIX when it is set, otherwise
+# the Windows default this project was first written against.
+TESSDATA_DIR = os.environ.get("TESSDATA_PREFIX", "C:/Program Files/Tesseract-OCR/tessdata")
+os.environ["TESSDATA_PREFIX"] = TESSDATA_DIR
 
-def process_image(img_pro):
-    tessdata_dir_config = f'--tessdata-dir "{os.environ["TESSDATA_PREFIX"]}"'
-    
-    text = pytesseract.image_to_string(img_pro, lang='ind', config=tessdata_dir_config)
+LANG = "ind"
 
+
+def extract_text(img_pro):
+    if os.path.isdir(TESSDATA_DIR):
+        config = f'--tessdata-dir "{TESSDATA_DIR}"'
+    else:
+        config = ""
+    return pytesseract.image_to_string(img_pro, lang=LANG, config=config)
+
+
+def parse_fields(text):
     sections = {}
     lines = text.split('\n')
     current_section = ''
@@ -39,7 +48,12 @@ def process_image(img_pro):
     name = sections.get('section_3', '')[7:] + ' ' + sections.get('section_4', '') + ' ' + sections.get('section_5', '')
     id = sections.get('section_6', '')[6:]
 
-    return name, university, faculty, id 
+    return name, university, faculty, id
+
+
+def process_image(img_pro):
+    return parse_fields(extract_text(img_pro))
+
 
 def main():
     st.title("Recogniton ID ERU")
@@ -52,7 +66,7 @@ def main():
         image_preview.image(img_pro, caption="Uploaded Image", use_column_width=True)
 
         if st.button("Process Image"):
-            name, university, faculty, id = process_image(img_pro)  # Use _ to discard id_image
+            name, university, faculty, id = process_image(img_pro)
 
             data = {
                 "Name": [name],
