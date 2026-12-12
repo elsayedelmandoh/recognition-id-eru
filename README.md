@@ -24,7 +24,25 @@ The parser is written for the layout of an Egyptian Russian University student c
 
 The app on `docs/samples/sample_01.png`: the uploaded card above, and below it the four fields it extracted, name, university, faculty and code.
 
-The run was made on three synthetic cards built for this repo, in `docs/samples/`. None of them is a real person's ID: the names are placeholders, the codes are invented, and every card carries a "synthetic ID" strip across the bottom. The third sample is rotated and noisy on purpose.
+The three cards the app was run on:
+
+<p align="center">
+  <img src="docs/samples/sample_01.png" alt="Synthetic sample card 1: Sample University of Technology, Faculty Of Artificial Intelligence, Name Sample Student Test Middle Example Surname, Code 000001" width="250">
+  <img src="docs/samples/sample_02.png" alt="Synthetic sample card 2: Test Valley University, Faculty Of Artificial Intelligence, Name Fake Person Generated Data Sample, Code 999002" width="250">
+  <img src="docs/samples/sample_03.png" alt="Synthetic sample card 3: Example Institute of Technology, Faculty Of Artificial Intelligence, Name Placeholder Name Dummy Record, Code 123003" width="250">
+</p>
+
+What the app extracted from each of them:
+
+| Sample | Name | University | Faculty | Code |
+| --- | --- | --- | --- | --- |
+| sample_01.png | Sample Student Test Middle Example Surname | Sample University of Technology | Faculty Of Artificial Intelligence | 000001 |
+| sample_02.png | Fake Person Generated Data Sample | Test Valley University | Faculty Of Artificial Intelligence | 999002 |
+| sample_03.png | Placeholder Name Dummy Record | Example Institute of Technology | Faculty Of Artificial Intelligence | 123003 |
+
+The third card is rotated 2.2 degrees and blurred on purpose, and it still parses.
+
+None of the three is a real person's ID: the names are placeholders, the codes are invented, and every card carries a "synthetic ID" strip across the bottom.
 
 The raw output from that run is kept in `docs/results/`:
 
@@ -32,7 +50,7 @@ The raw output from that run is kept in `docs/results/`:
 - `docs/results/extracted.csv` - the four fields the app parsed out of that text
 - `docs/results/run_ocr.py` - the script that produced both
 
-All three samples parse correctly, the rotated one included. To reproduce, run `TESSDATA_PREFIX=<your tessdata dir> python3 docs/results/run_ocr.py`.
+To reproduce, run `TESSDATA_PREFIX=<your tessdata dir> python3 docs/results/run_ocr.py`.
 
 ## Setup
 
